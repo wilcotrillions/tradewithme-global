@@ -1,469 +1,81 @@
-<!DOCTYPE html><html lang="en">
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">  <title>TradeWithMe Global | Professional Trading & Investment Education</title>  <meta name="description" content="TradeWithMe Global provides professional trading and investment education, market insights, and resources for traders and investors.">  <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#061225">
+  <meta name="description" content="Secure TradeWithMe Global member access.">
+  <title>Login | TradeWithMe Global</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="/assets/js/supabase-client.js"></script>
+  <style>
+    :root { color-scheme: dark; }
+    body { background: #061225; }
+    .auth-bg { background-image: radial-gradient(circle at 80% 15%, rgba(38,136,255,.18), transparent 35%), linear-gradient(rgba(90,130,190,.035) 1px, transparent 1px), linear-gradient(90deg, rgba(90,130,190,.035) 1px, transparent 1px); background-size: auto, 42px 42px, 42px 42px; }
+    .field { width:100%; border:1px solid rgba(148,163,184,.28); border-radius:.75rem; background:#07172b; padding:.85rem 1rem; color:white; outline:none; }
+    .field:focus { border-color:#2688ff; box-shadow:0 0 0 3px rgba(38,136,255,.14); }
+    .btn { display:inline-flex; align-items:center; justify-content:center; border-radius:.75rem; background:#2563eb; padding:.9rem 1.2rem; color:white; font-weight:700; transition:.15s; }
+    .btn:hover { background:#3b82f6; }
+    .btn:disabled { opacity:.6; cursor:not-allowed; }
+    .notice { display:none; border-radius:.75rem; padding:.85rem 1rem; font-size:.9rem; line-height:1.5; }
+    .notice.show { display:block; }
+  </style>
+</head>
 
-    body {
-      font-family: Arial, Helvetica, sans-serif;
-      background: #0b1120;
-      color: #ffffff;
-      line-height: 1.6;
-    }
-
-    a {
-      text-decoration: none;
-      color: inherit;
-    }
-
-    header {
-      background: #111827;
-      border-bottom: 1px solid #1f2937;
-      position: sticky;
-      top: 0;
-      z-index: 1000;
-    }
-
-    .navbar {
-      max-width: 1200px;
-      margin: auto;
-      padding: 18px 24px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-
-    .logo {
-      font-size: 24px;
-      font-weight: 800;
-      color: #22c55e;
-    }
-
-    .nav-links {
-      display: flex;
-      align-items: center;
-      gap: 24px;
-      list-style: none;
-    }
-
-    .nav-links a {
-      color: #d1d5db;
-      transition: 0.3s;
-    }
-
-    .nav-links a:hover {
-      color: #22c55e;
-    }
-
-    .btn {
-      display: inline-block;
-      padding: 12px 22px;
-      border-radius: 8px;
-      font-weight: 700;
-      border: none;
-      cursor: pointer;
-      transition: 0.3s;
-    }
-
-    .btn-primary {
-      background: #22c55e;
-      color: #06110a;
-    }
-
-    .btn-primary:hover {
-      background: #16a34a;
-      transform: translateY(-2px);
-    }
-
-    .btn-secondary {
-      background: transparent;
-      color: #ffffff;
-      border: 1px solid #374151;
-    }
-
-    .btn-secondary:hover {
-      background: #1f2937;
-      border-color: #22c55e;
-    }
-
-    .hero {
-      min-height: 680px;
-      display: flex;
-      align-items: center;
-      background:
-        radial-gradient(circle at top right, rgba(34, 197, 94, 0.18), transparent 35%),
-        #0b1120;
-    }
-
-    .hero-container {
-      max-width: 1200px;
-      width: 100%;
-      margin: auto;
-      padding: 80px 24px;
-      display: grid;
-      grid-template-columns: 1.2fr 0.8fr;
-      gap: 60px;
-      align-items: center;
-    }
-
-    .hero h1 {
-      font-size: clamp(42px, 6vw, 72px);
-      line-height: 1.05;
-      margin-bottom: 24px;
-    }
-
-    .hero h1 span {
-      color: #22c55e;
-    }
-
-    .hero p {
-      font-size: 19px;
-      color: #9ca3af;
-      max-width: 650px;
-      margin-bottom: 32px;
-    }
-
-    .hero-buttons {
-      display: flex;
-      gap: 14px;
-      flex-wrap: wrap;
-    }
-
-    .dashboard-card {
-      background: #111827;
-      border: 1px solid #1f2937;
-      border-radius: 18px;
-      padding: 28px;
-      box-shadow: 0 25px 70px rgba(0, 0, 0, 0.35);
-    }
-
-    .dashboard-card h3 {
-      margin-bottom: 20px;
-    }
-
-    .market-row {
-      display: flex;
-      justify-content: space-between;
-      padding: 16px 0;
-      border-bottom: 1px solid #1f2937;
-    }
-
-    .market-row:last-child {
-      border-bottom: none;
-    }
-
-    .positive {
-      color: #22c55e;
-    }
-
-    .negative {
-      color: #ef4444;
-    }
-
-    section {
-      padding: 90px 24px;
-    }
-
-    .container {
-      max-width: 1200px;
-      margin: auto;
-    }
-
-    .section-title {
-      text-align: center;
-      margin-bottom: 50px;
-    }
-
-    .section-title h2 {
-      font-size: 40px;
-      margin-bottom: 12px;
-    }
-
-    .section-title p {
-      color: #9ca3af;
-    }
-
-    .features {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 24px;
-    }
-
-    .feature-card {
-      background: #111827;
-      border: 1px solid #1f2937;
-      border-radius: 14px;
-      padding: 30px;
-    }
-
-    .feature-card .icon {
-      font-size: 34px;
-      margin-bottom: 18px;
-    }
-
-    .feature-card h3 {
-      margin-bottom: 12px;
-    }
-
-    .feature-card p {
-      color: #9ca3af;
-    }
-
-    .cta {
-      text-align: center;
-      background: #111827;
-      border-top: 1px solid #1f2937;
-      border-bottom: 1px solid #1f2937;
-    }
-
-    .cta h2 {
-      font-size: 42px;
-      margin-bottom: 18px;
-    }
-
-    .cta p {
-      color: #9ca3af;
-      max-width: 650px;
-      margin: 0 auto 28px;
-    }
-
-    footer {
-      background: #070b14;
-      padding: 30px 24px;
-      color: #6b7280;
-    }
-
-    .footer-container {
-      max-width: 1200px;
-      margin: auto;
-      display: flex;
-      justify-content: space-between;
-      gap: 20px;
-      flex-wrap: wrap;
-    }
-
-    @media (max-width: 800px) {
-      .nav-links {
-        display: none;
-      }
-
-      .hero-container {
-        grid-template-columns: 1fr;
-        text-align: center;
-      }
-
-      .hero p {
-        margin-left: auto;
-        margin-right: auto;
-      }
-
-      .hero-buttons {
-        justify-content: center;
-      }
-
-      .features {
-        grid-template-columns: 1fr;
-      }
-
-      .dashboard-card {
-        max-width: 500px;
-        margin: auto;
-        width: 100%;
-      }
-    }
-  </style></head><body>  <!-- Navigation -->  <header>
-    <nav class="navbar">
-      <a href="index.html" class="logo">TradeWithMe</a>  <ul class="nav-links">
-    <li><a href="#about">About</a></li>
-    <li><a href="#features">Features</a></li>
-    <li><a href="#education">Education</a></li>
-    <li>
-      <a href="login.html" class="btn btn-secondary">
-        Login
-      </a>
-    </li>
-  </ul>
-</nav>
-
-  </header>  <!-- Hero Section -->  <main><section class="hero">
-  <div class="hero-container">
-
-    <div>
-      <h1>
-        Trade Smarter.<br>
-        <span>Invest Better.</span>
-      </h1>
-
-      <p>
-        TradeWithMe Global is a professional trading and investment
-        education platform designed to help you understand the markets,
-        develop better strategies, and make informed decisions.
-      </p>
-
-      <div class="hero-buttons">
-        <a href="login.html" class="btn btn-primary">
-          Get Started
-        </a>
-
-        <a href="#features" class="btn btn-secondary">
-          Explore Platform
-        </a>
-      </div>
-    </div>
-
-    <!-- Market Preview -->
-    <div class="dashboard-card">
-      <h3>Market Overview</h3>
-
-      <div class="market-row">
-        <span>EUR/USD</span>
-        <span class="positive">+1.24%</span>
-      </div>
-
-      <div class="market-row">
-        <span>GBP/USD</span>
-        <span class="positive">+0.86%</span>
-      </div>
-
-      <div class="market-row">
-        <span>Gold</span>
-        <span class="negative">-0.31%</span>
-      </div>
-
-      <div class="market-row">
-        <span>BTC/USD</span>
-        <span class="positive">+2.17%</span>
-      </div>
-
-      <div class="market-row">
-        <span>NASDAQ</span>
-        <span class="positive">+0.74%</span>
-      </div>
-    </div>
-
+<body class="min-h-screen bg-[#061225] font-sans antialiased text-slate-100">
+<header class="border-b border-white/10 bg-[#061225]/95">
+  <div class="mx-auto flex min-h-[72px] max-w-6xl items-center justify-between px-4 sm:px-6">
+    <a href="/" class="text-lg font-black tracking-tight text-white"><span class="text-blue-400">TRADE</span>WITHME<span class="text-blue-400">GLOBAL</span></a>
+    <a href="/" class="text-sm font-semibold text-slate-300 hover:text-white">Back to homepage</a>
   </div>
-</section>
+</header>
 
-<!-- About -->
-<section id="about">
-  <div class="container">
+<main class="auth-bg flex min-h-[calc(100vh-72px)] items-center justify-center px-4 py-12">
+  <section class="w-full max-w-md rounded-2xl border border-white/10 bg-[#091a31]/95 p-6 shadow-2xl sm:p-9">
+    <p class="text-xs font-bold uppercase tracking-[.2em] text-blue-400">Member access</p>
+    <h1 class="mt-3 text-3xl font-black text-white">Welcome back</h1>
+    <p class="mt-2 text-sm leading-6 text-slate-400">Log in to your TradeWithMe Global account.</p>
+    <div id="notice" class="notice mt-5" role="status" aria-live="polite"></div>
+    <form id="login-form" class="mt-6 space-y-4">
+      <div><label for="email" class="mb-2 block text-sm font-semibold">Email address</label><input class="field" id="email" type="email" autocomplete="email" required placeholder="you@example.com"></div>
+      <div><label for="password" class="mb-2 block text-sm font-semibold">Password</label><input class="field" id="password" type="password" autocomplete="current-password" required placeholder="Your password"></div>
+      <div class="text-right"><a class="text-sm font-semibold text-blue-400 hover:text-blue-300" href="/forgot-password.html">Forgot password?</a></div>
+      <button id="submit" class="btn w-full" type="submit">Log in</button>
+    </form>
+    <p class="mt-6 text-center text-sm text-slate-400">New to TradeWithMe Global? <a class="font-bold text-blue-400 hover:text-blue-300" href="/register.html">Create an account</a></p>
+  </section>
+</main>
+<script>
+const client = getSupabaseClient();
+const form = document.getElementById("login-form");
+const notice = document.getElementById("notice");
+function showNotice(message, good=false) {
+  notice.textContent = message; notice.className = "notice show mt-5 " + (good ? "bg-emerald-500/10 text-emerald-200 border border-emerald-400/20" : "bg-rose-500/10 text-rose-200 border border-rose-400/20");
+}
+(async () => {
+  const { data } = await client.auth.getSession();
+  if (data.session) window.location.replace("/dashboard.html");
+})();
+form.addEventListener("submit", async (event) => {
+  event.preventDefault();
+  const button = document.getElementById("submit");
+  button.disabled = true; button.textContent = "Signing in…";
+  try {
+    const { error } = await client.auth.signInWithPassword({
+      email: document.getElementById("email").value.trim(),
+      password: document.getElementById("password").value
+    });
+    if (error) throw error;
+    window.location.replace("/dashboard.html");
+  } catch (error) {
+    showNotice(error.message || "Login failed. Check your details and try again.");
+  } finally {
+    button.disabled = false; button.textContent = "Log in";
+  }
+});
+</script>
 
-    <div class="section-title">
-      <h2>Built for Serious Traders</h2>
-      <p>
-        Everything you need to improve your understanding of financial
-        markets in one platform.
-      </p>
-    </div>
-
-    <div class="features">
-
-      <div class="feature-card">
-        <div class="icon">📊</div>
-        <h3>Market Education</h3>
-        <p>
-          Learn technical analysis, market structure, risk management,
-          trading psychology, and investment fundamentals.
-        </p>
-      </div>
-
-      <div class="feature-card">
-        <div class="icon">📈</div>
-        <h3>Trading Strategies</h3>
-        <p>
-          Explore structured approaches to analyzing markets and
-          developing your own trading plan.
-        </p>
-      </div>
-
-      <div class="feature-card">
-        <div class="icon">🛡️</div>
-        <h3>Risk Management</h3>
-        <p>
-          Understand position sizing, stop-loss planning, portfolio
-          protection, and responsible trading practices.
-        </p>
-      </div>
-
-    </div>
-  </div>
-</section>
-
-<!-- Education -->
-<section id="education">
-  <div class="container">
-
-    <div class="section-title">
-      <h2>Learn. Practice. Improve.</h2>
-      <p>
-        Build your knowledge before putting your capital at risk.
-      </p>
-    </div>
-
-    <div class="features">
-
-      <div class="feature-card">
-        <div class="icon">🎓</div>
-        <h3>Beginner Education</h3>
-        <p>
-          Start with the fundamentals and develop a strong understanding
-          of how financial markets work.
-        </p>
-      </div>
-
-      <div class="feature-card">
-        <div class="icon">🧠</div>
-        <h3>Trading Psychology</h3>
-        <p>
-          Learn how discipline, patience, and emotional control can affect
-          trading decisions.
-        </p>
-      </div>
-
-      <div class="feature-card">
-        <div class="icon">💼</div>
-        <h3>Professional Development</h3>
-        <p>
-          Develop structured routines and analytical skills for a more
-          professional approach to trading.
-        </p>
-      </div>
-
-    </div>
-  </div>
-</section>
-
-<!-- Call To Action -->
-<section class="cta">
-  <div class="container">
-
-    <h2>Ready to Trade With Knowledge?</h2>
-
-    <p>
-      Join TradeWithMe Global and access a professional environment
-      focused on trading education and market development.
-    </p>
-
-    <a href="login.html" class="btn btn-primary">
-      Access Your Account
-    </a>
-
-  </div>
-</section>
-
-  </main>  <!-- Footer -->  <footer>
-    <div class="footer-container">
-      <div>
-        © 2026 TradeWithMe Global. All rights reserved.
-      </div>  <div>
-    Trading involves risk. Educational content does not constitute
-    financial advice.
-  </div>
-</div>
-
-  </footer></body>
-        </html>
+<footer class="py-8 text-center text-xs text-slate-600">© <span id="year"></span> TradeWithMe Global. All rights reserved.</footer>
+<script>document.getElementById("year").textContent = new Date().getFullYear();</script>
+</body></html>
